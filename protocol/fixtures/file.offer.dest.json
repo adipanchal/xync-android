@@ -1,0 +1,10 @@
+{
+  "type": "file.offer",
+  "id": "00000000-0000-4000-8000-000000000077",
+  "ts": 1764432000560,
+  "fileId": "00000000-0000-4000-8000-000000000078",
+  "name": "report.pdf",
+  "size": 48213,
+  "mime": "application/pdf",
+  "destDir": "primary/Documents/Work"
+}

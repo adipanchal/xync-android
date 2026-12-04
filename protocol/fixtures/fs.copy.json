@@ -1,0 +1,11 @@
+{
+  "type": "fs.copy",
+  "id": "00000000-0000-4000-8000-0000000000d1",
+  "ts": 1764432001109,
+  "paths": [
+    "primary/DCIM/Camera/a.jpg",
+    "primary/Download/Trip"
+  ],
+  "destDir": "1A2B-3C4D/Pictures",
+  "move": false
+}

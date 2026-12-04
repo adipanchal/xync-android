@@ -1,0 +1,9 @@
+{
+  "type": "fs.listing",
+  "id": "00000000-0000-4000-8000-000000000072",
+  "ts": 1764432000520,
+  "refId": "00000000-0000-4000-8000-000000000070",
+  "path": "primary/DCIM",
+  "entries": [],
+  "error": "permission_denied"
+}

@@ -1,0 +1,35 @@
+{
+  "type": "contacts",
+  "id": "00000000-0000-4000-8000-000000000065",
+  "ts": 1764432000440,
+  "refId": "00000000-0000-4000-8000-000000000064",
+  "contacts": [
+    {
+      "contactId": "12",
+      "name": "Alex Doe",
+      "numbers": [
+        {
+          "number": "+14155550123",
+          "label": "Mobile"
+        },
+        {
+          "number": "+14155550124",
+          "label": "Work"
+        }
+      ],
+      "starred": true,
+      "hasPhoto": true
+    },
+    {
+      "contactId": "40",
+      "name": "Sam Lee",
+      "numbers": [
+        {
+          "number": "+14155550199"
+        }
+      ],
+      "starred": false
+    }
+  ],
+  "hasMore": false
+}

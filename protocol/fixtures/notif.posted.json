@@ -1,0 +1,13 @@
+{
+  "type": "notif.posted",
+  "id": "00000000-0000-4000-8000-000000000011",
+  "ts": 1764432000170,
+  "key": "0|com.whatsapp|1|whatsapp_msg|10123",
+  "packageName": "com.whatsapp",
+  "appName": "WhatsApp",
+  "title": "Mom",
+  "text": "Call me when you're free",
+  "canReply": true,
+  "postedAt": 1764431940000,
+  "iconPng": "iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAYAAADED76LAAAAE0lEQVR4nGOQm/D/Pz7MMDIUAADP4asBxS+pswAAAABJRU5ErkJggg=="
+}

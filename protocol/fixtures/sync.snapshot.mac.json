@@ -1,0 +1,13 @@
+{
+  "type": "sync.snapshot",
+  "id": "00000000-0000-4000-8000-00000000000c",
+  "ts": 1764432000120,
+  "notifications": [],
+  "dnd": {
+    "on": true
+  },
+  "clipboard": {
+    "hash": "220507ecdf4bd43d6e30638d8585e7bb0f918d8214675fd2c8fec3cb4a9bcfc9",
+    "ts": 1764431995000
+  }
+}

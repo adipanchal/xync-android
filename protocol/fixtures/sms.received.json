@@ -1,0 +1,15 @@
+{
+  "type": "sms.received",
+  "id": "00000000-0000-4000-8000-000000000021",
+  "ts": 1764432000330,
+  "message": {
+    "msgId": "1001",
+    "threadId": "42",
+    "address": "+14155550123",
+    "contactName": "Alex Doe",
+    "body": "See you at 7?",
+    "date": 1764431880000,
+    "box": "inbox",
+    "read": false
+  }
+}

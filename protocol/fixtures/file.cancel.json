@@ -1,0 +1,7 @@
+{
+  "type": "file.cancel",
+  "id": "00000000-0000-4000-8000-00000000001c",
+  "ts": 1764432000280,
+  "fileId": "c0ffee00-1234-4abc-8def-001122334455",
+  "reason": "user_cancelled"
+}

@@ -1,0 +1,21 @@
+{
+  "type": "fs.listing",
+  "id": "00000000-0000-4000-8000-00000000007a",
+  "ts": 1764432000580,
+  "refId": "00000000-0000-4000-8000-000000000079",
+  "path": "",
+  "entries": [
+    {
+      "name": "primary", "dir": true, "size": 0, "modified": 0,
+      "volume": { "label": "Internal storage", "kind": "internal", "total": 128000000000, "free": 41000000000, "writable": true }
+    },
+    {
+      "name": "1A2B-3C4D", "dir": true, "size": 0, "modified": 1764400000000,
+      "volume": { "label": "SanDisk SD card", "kind": "sdcard", "total": 64000000000, "free": 12500000000, "writable": true }
+    },
+    {
+      "name": "5E6F-7A8B", "dir": true, "size": 0, "modified": 0,
+      "volume": { "label": "USB drive", "kind": "usb", "total": 32000000000, "free": 30000000000, "writable": false }
+    }
+  ]
+}

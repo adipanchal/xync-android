@@ -1,0 +1,11 @@
+{
+  "type": "media.albums",
+  "id": "00000000-0000-4000-8000-0000000000b6",
+  "ts": 1764432000630,
+  "refId": "00000000-0000-4000-8000-0000000000b5",
+  "albums": [
+    { "albumId": "-1739773001", "name": "Camera", "count": 4120, "coverId": "v1037" },
+    { "albumId": "-1313584517", "name": "Screenshots", "count": 980, "coverId": "i1042" },
+    { "albumId": "2114347215", "name": "WhatsApp Images", "count": 110, "coverId": "i990" }
+  ]
+}

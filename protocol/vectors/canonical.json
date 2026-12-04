@@ -1,0 +1,108 @@
+{
+  "$comment": "canon() string escaping and the canonical hello object. See PROTOCOL.md §4.4. Compare UTF-8 bytes, not strings.",
+  "strings": [
+    {
+      "name": "ascii",
+      "input": "Galaxy S24",
+      "inputUtf8Hex": "47616c61787920533234",
+      "canon": "\"Galaxy S24\"",
+      "canonUtf8Hex": "2247616c6178792053323422"
+    },
+    {
+      "name": "quote and backslash",
+      "input": "a\"b\\c",
+      "inputUtf8Hex": "6122625c63",
+      "canon": "\"a\\\"b\\\\c\"",
+      "canonUtf8Hex": "22615c22625c5c6322"
+    },
+    {
+      "name": "slash is not escaped",
+      "input": "a/b",
+      "inputUtf8Hex": "612f62",
+      "canon": "\"a/b\"",
+      "canonUtf8Hex": "22612f6222"
+    },
+    {
+      "name": "short escapes",
+      "input": "\b\t\n\f\r",
+      "inputUtf8Hex": "08090a0c0d",
+      "canon": "\"\\b\\t\\n\\f\\r\"",
+      "canonUtf8Hex": "225c625c745c6e5c665c7222"
+    },
+    {
+      "name": "other control chars use lowercase \\u00xx",
+      "input": "\u0000\u0001\u001f\u000b",
+      "inputUtf8Hex": "00011f0b",
+      "canon": "\"\\u0000\\u0001\\u001f\\u000b\"",
+      "canonUtf8Hex": "225c75303030305c75303030315c75303031665c753030306222"
+    },
+    {
+      "name": "DEL is literal",
+      "input": "",
+      "inputUtf8Hex": "7f",
+      "canon": "\"\"",
+      "canonUtf8Hex": "227f22"
+    },
+    {
+      "name": "latin-1 literal",
+      "input": "Ädi café",
+      "inputUtf8Hex": "c384646920636166c3a9",
+      "canon": "\"Ädi café\"",
+      "canonUtf8Hex": "22c384646920636166c3a922"
+    },
+    {
+      "name": "curly apostrophe literal",
+      "input": "Aditya’s Mac",
+      "inputUtf8Hex": "416469747961e2809973204d6163",
+      "canon": "\"Aditya’s Mac\"",
+      "canonUtf8Hex": "22416469747961e2809973204d616322"
+    },
+    {
+      "name": "emoji (astral plane) literal",
+      "input": "📱🔥",
+      "inputUtf8Hex": "f09f93b1f09f94a5",
+      "canon": "\"📱🔥\"",
+      "canonUtf8Hex": "22f09f93b1f09f94a522"
+    },
+    {
+      "name": "U+2028/U+2029 literal",
+      "input": "  ",
+      "inputUtf8Hex": "e280a8e280a9",
+      "canon": "\"  \"",
+      "canonUtf8Hex": "22e280a8e280a922"
+    },
+    {
+      "name": "ZWJ sequence literal",
+      "input": "👩‍💻",
+      "inputUtf8Hex": "f09f91a9e2808df09f92bb",
+      "canon": "\"👩‍💻\"",
+      "canonUtf8Hex": "22f09f91a9e2808df09f92bb22"
+    },
+    {
+      "name": "RTL literal",
+      "input": "שלום",
+      "inputUtf8Hex": "d7a9d79cd795d79d",
+      "canon": "\"שלום\"",
+      "canonUtf8Hex": "22d7a9d79cd795d79d22"
+    }
+  ],
+  "hellos": [
+    {
+      "name": "type/id/ts/unknown fields are excluded; fixed key order",
+      "input": {
+        "type": "hello",
+        "id": "11111111-2222-4333-8444-555555555555",
+        "ts": 1,
+        "deviceId": "3e9b1c7a-2d4f-4a6b-8c1e-5f7a9b0d2c4e",
+        "name": "Tab\there \"q\" / é 📱",
+        "platform": "android",
+        "protocolVersion": 1,
+        "identityPub": "AAAA",
+        "ephemeralPub": "BBBB",
+        "futureField": "ignored"
+      },
+      "canon": "{\"deviceId\":\"3e9b1c7a-2d4f-4a6b-8c1e-5f7a9b0d2c4e\",\"ephemeralPub\":\"BBBB\",\"identityPub\":\"AAAA\",\"name\":\"Tab\\there \\\"q\\\" / é 📱\",\"platform\":\"android\",\"protocolVersion\":1}",
+      "canonUtf8Hex": "7b226465766963654964223a2233653962316337612d326434662d346136622d386331652d356637613962306432633465222c22657068656d6572616c507562223a2242424242222c226964656e74697479507562223a2241414141222c226e616d65223a225461625c7468657265205c22715c22202f20c3a920f09f93b1222c22706c6174666f726d223a22616e64726f6964222c2270726f746f636f6c56657273696f6e223a317d"
+    }
+  ]
+}

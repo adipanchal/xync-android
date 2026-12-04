@@ -1,0 +1,29 @@
+{
+  "type": "sms.messages",
+  "id": "00000000-0000-4000-8000-000000000020",
+  "ts": 1764432000320,
+  "refId": "00000000-0000-4000-8000-0000000000aa",
+  "threadId": "42",
+  "messages": [
+    {
+      "msgId": "1001",
+      "threadId": "42",
+      "address": "+14155550123",
+      "contactName": "Alex Doe",
+      "body": "See you at 7?",
+      "date": 1764431880000,
+      "box": "inbox",
+      "read": false
+    },
+    {
+      "msgId": "1000",
+      "threadId": "42",
+      "address": "+14155550123",
+      "body": "Dinner tonight?",
+      "date": 1764431700000,
+      "box": "sent",
+      "read": true
+    }
+  ],
+  "hasMore": true
+}

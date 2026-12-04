@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Debug builds only: lets adb trigger the clipboard reader for testing
+     (adb shell am start -n com.theadidev.xync/.debug.ReadClipboard, extra source=tile). -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <activity-alias
+            android:name="com.theadidev.xync.debug.ReadClipboard"
+            android:exported="true"
+            android:targetActivity="com.theadidev.xync.clipboard.ClipboardReaderActivity" />
+        <activity
+            android:name="com.theadidev.xync.debug.BenchActivity"
+            android:exported="true"
+            android:theme="@style/Theme.Xync.Invisible" />
+        <activity
+            android:name="com.theadidev.xync.debug.DebugSendActivity"
+            android:exported="true"
+            android:theme="@style/Theme.Xync.Invisible" />
+    </application>
+</manifest>

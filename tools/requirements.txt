@@ -1,0 +1,2 @@
+cryptography>=42
+zeroconf>=0.130   # optional: Bonjour in fakepeer (also brings ifaddr)

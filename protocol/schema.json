@@ -1,0 +1,146 @@
+{
+  "$comment": "Machine-readable mirror of PROTOCOL.md. Field types: string, int, number, bool, uuid, b64, hex256, enum:a|b, array<T>, or an object name from 'objects'. A trailing '?' on a field name = optional (omitted when absent). Every message also has type, id (uuid), ts (int).",
+  "protocolVersion": 1,
+  "objects": {
+    "Notification": {
+      "key": "string", "packageName": "string", "appName": "string", "title": "string",
+      "text": "string", "canReply": "bool", "postedAt": "int", "iconPng?": "b64"
+    },
+    "NotifApp": { "packageName": "string", "name": "string", "iconPng?": "b64" },
+    "DndView": { "on": "bool" },
+    "Battery": { "level": "int", "charging": "bool" },
+    "CallView": { "state": "enum:ringing|active|ended", "number?": "string", "contactName?": "string", "muted?": "bool" },
+    "ClipboardView": { "hash": "hex256", "ts": "int" },
+    "SmsThread": {
+      "threadId": "string", "addresses": "array<string>", "contactName?": "string",
+      "snippet": "string", "date": "int", "unreadCount": "int"
+    },
+    "SmsMessage": {
+      "msgId": "string", "threadId": "string", "address": "string", "contactName?": "string",
+      "body": "string", "date": "int", "box": "enum:inbox|sent|outbox|failed|queued|draft", "read": "bool"
+    },
+    "CallLogEntry": {
+      "callId": "string", "number?": "string", "contactName?": "string", "date": "int", "durationSec": "int",
+      "kind": "enum:incoming|outgoing|missed|rejected|blocked|voicemail"
+    },
+    "Contact": { "contactId": "string", "name": "string", "numbers": "array<ContactNumber>", "starred": "bool", "hasPhoto?": "bool" },
+    "ContactPhoto": { "contactId": "string", "jpeg": "b64" },
+    "ContactNumber": { "number": "string", "label?": "string" },
+    "FsEntry": { "name": "string", "dir": "bool", "size": "int", "modified": "int", "volume?": "FsVolume" },
+    "FsVolume": { "label": "string", "kind": "enum:internal|sdcard|usb|other", "total": "int", "free": "int", "writable": "bool" },
+    "MediaItem": {
+      "mediaId": "string", "name": "string", "mime": "string", "video": "bool", "size": "int", "taken": "int",
+      "width": "int", "height": "int", "albumId": "string", "durationMs?": "int"
+    },
+    "MediaAlbum": { "albumId": "string", "name": "string", "count": "int", "coverId": "string" },
+    "MediaThumb": { "mediaId": "string", "length": "int" }
+  },
+  "messages": {
+    "hello.commit":   { "dir": "P>M",  "phase": "handshake", "fields": { "commit": "b64" } },
+    "hello":          { "dir": "both", "phase": "handshake", "fields": {
+                          "deviceId": "uuid", "name": "string", "platform": "enum:macos|android",
+                          "protocolVersion": "int", "identityPub": "b64", "ephemeralPub": "b64" } },
+    "error":          { "dir": "both", "phase": "any", "fields": {
+                          "code": "enum:version_mismatch|not_paired|pairing_timeout|pairing_rejected|handshake_failed|replaced|paused|protocol_error",
+                          "message?": "string" } },
+
+    "pair.request":   { "dir": "both", "phase": "pairing", "fields": { "proof?": "string" } },
+    "pair.confirm":   { "dir": "both", "phase": "pairing", "fields": {} },
+    "pair.reject":    { "dir": "both", "phase": "pairing", "fields": { "reason?": "string" } },
+    "session.resume": { "dir": "P>M",  "fields": {} },
+    "ping":           { "dir": "both", "phase": "any", "dedupe": false, "fields": {} },
+    "pong":           { "dir": "both", "phase": "any", "dedupe": false, "fields": { "refId": "uuid" } },
+    "ack":            { "dir": "both", "fields": {
+                          "refId": "uuid", "ok": "bool",
+                          "error?": "enum:failed|not_found|permission_denied|unsupported|rejected|expired|bad_offset|sha256_mismatch|busy" } },
+    "sync.snapshot":  { "dir": "both", "fields": {
+                          "notifications": "array<Notification>", "dnd": "DndView", "battery?": "Battery",
+                          "call?": "CallView", "clipboard?": "ClipboardView" } },
+    "battery":        { "dir": "P>M",  "fields": { "level": "int", "charging": "bool" } },
+
+    "clipboard":      { "dir": "both", "fields": { "text": "string", "hash": "hex256", "origin": "uuid" } },
+
+    "notif.posted":   { "dir": "P>M",  "fields": {
+                          "key": "string", "packageName": "string", "appName": "string", "title": "string",
+                          "text": "string", "canReply": "bool", "postedAt": "int", "iconPng?": "b64" } },
+    "notif.removed":  { "dir": "P>M",  "fields": { "key": "string" } },
+    "notif.reply":    { "dir": "M>P",  "ack": true, "queue": true, "ttlMs": 120000, "fields": { "key": "string", "text": "string" } },
+    "notif.dismiss":  { "dir": "M>P",  "ack": true, "queue": true, "ttlMs": 120000, "fields": { "key": "string" } },
+    "notif.apps.get": { "dir": "M>P",  "fields": { "limit": "int", "offset?": "int" } },
+    "notif.apps":     { "dir": "P>M",  "fields": { "refId": "uuid", "apps": "array<NotifApp>", "hasMore": "bool" } },
+
+    "file.offer":     { "dir": "both", "ack": true, "queue": true, "ttlMs": 120000, "fields": {
+                          "fileId": "uuid", "name": "string", "size": "int", "mime": "string",
+                          "pullId?": "uuid", "relPath?": "string", "destDir?": "string" } },
+    "file.accept":    { "dir": "both", "ack": true, "queue": true, "ttlMs": 120000, "fields": { "fileId": "uuid", "offset": "int" } },
+    "file.reject":    { "dir": "both", "ack": true, "queue": true, "ttlMs": 120000, "fields": { "fileId": "uuid", "reason?": "string" } },
+    "file.chunk":     { "dir": "both", "ack": true, "queue": false, "dedupe": false, "payload": true, "fields": {
+                          "fileId": "uuid", "offset": "int", "payloadSize": "int" } },
+    "file.done":      { "dir": "both", "ack": true, "queue": true, "ttlMs": 120000, "fields": { "fileId": "uuid", "sha256": "hex256" } },
+    "file.cancel":    { "dir": "both", "ack": true, "queue": true, "ttlMs": 120000, "fields": { "fileId": "uuid", "reason?": "string" } },
+
+    "sms.threads.get":  { "dir": "M>P", "fields": { "limit": "int", "before?": "int" } },
+    "sms.threads":      { "dir": "P>M", "fields": { "refId": "uuid", "threads": "array<SmsThread>", "hasMore": "bool" } },
+    "sms.messages.get": { "dir": "M>P", "fields": { "threadId": "string", "limit": "int", "before?": "int" } },
+    "sms.messages":     { "dir": "P>M", "fields": { "refId": "uuid", "threadId": "string", "messages": "array<SmsMessage>", "hasMore": "bool" } },
+    "sms.received":     { "dir": "P>M", "fields": { "message": "SmsMessage" } },
+    "sms.send":         { "dir": "M>P", "ack": true, "queue": true, "ttlMs": 600000, "fields": { "address": "string", "body": "string" } },
+    "sms.read":         { "dir": "M>P", "ack": true, "queue": true, "ttlMs": 86400000, "fields": { "threadId": "string", "upTo": "int" } },
+
+    "call.state":     { "dir": "P>M",  "fields": { "state": "enum:ringing|active|ended", "number?": "string", "contactName?": "string", "muted?": "bool" } },
+    "call.action":    { "dir": "M>P",  "ack": true, "queue": true, "ttlMs": 10000, "fields": { "action": "enum:answer|decline|end|mute|unmute" } },
+    "call.dial":      { "dir": "M>P",  "ack": true, "queue": true, "ttlMs": 10000, "fields": { "number": "string" } },
+    "calls.log.get":  { "dir": "M>P",  "fields": { "limit": "int", "before?": "int" } },
+    "calls.log":      { "dir": "P>M",  "fields": { "refId": "uuid", "calls": "array<CallLogEntry>", "hasMore": "bool" } },
+    "calls.read":     { "dir": "M>P",  "ack": true, "queue": true, "ttlMs": 86400000, "fields": { "upTo": "int" } },
+
+    "fs.list":        { "dir": "M>P",  "fields": { "path": "string" } },
+    "fs.listing":     { "dir": "P>M",  "fields": { "refId": "uuid", "path": "string", "entries": "array<FsEntry>",
+                          "error?": "enum:permission_denied|not_found|failed" } },
+    "fs.pull":        { "dir": "M>P",  "fields": { "path": "string" } },
+    "fs.pulling":     { "dir": "P>M",  "fields": { "refId": "uuid", "files": "int", "bytes": "int",
+                          "error?": "enum:permission_denied|not_found|failed" } },
+    "fs.mkdir":       { "dir": "M>P",  "fields": { "path": "string" } },
+    "fs.copy":        { "dir": "M>P",  "fields": { "paths": "array<string>", "destDir": "string", "move": "bool" } },
+    "fs.delete":      { "dir": "M>P",  "fields": { "paths": "array<string>" } },
+    "fs.changed":     { "dir": "P>M",  "fields": { "refId": "uuid",
+                          "error?": "enum:permission_denied|not_found|exists|no_space|failed" } },
+
+    "contacts.get":   { "dir": "M>P",  "fields": { "limit": "int", "offset?": "int" } },
+    "contacts":       { "dir": "P>M",  "fields": { "refId": "uuid", "contacts": "array<Contact>", "hasMore": "bool" } },
+    "contacts.photos.get": { "dir": "M>P", "fields": { "contactIds": "array<string>", "size": "enum:small|large" } },
+    "contacts.photos":     { "dir": "P>M", "fields": { "refId": "uuid", "size": "enum:small|large", "photos": "array<ContactPhoto>" } },
+
+    "media.get":      { "dir": "M>P",  "fields": { "limit": "int", "offset?": "int", "albumId?": "string", "kind?": "enum:image|video" } },
+    "media":          { "dir": "P>M",  "fields": { "refId": "uuid", "items": "array<MediaItem>", "hasMore": "bool", "total": "int",
+                          "limited?": "bool", "error?": "enum:permission_denied|failed" } },
+    "media.albums.get": { "dir": "M>P", "fields": {} },
+    "media.albums":   { "dir": "P>M",  "fields": { "refId": "uuid", "albums": "array<MediaAlbum>", "error?": "enum:permission_denied|failed" } },
+    "media.thumbs.get": { "dir": "M>P", "fields": { "mediaIds": "array<string>", "size": "enum:grid|large" } },
+    "media.thumbs":   { "dir": "P>M",  "payload": true, "fields": { "refId": "uuid", "size": "enum:grid|large", "thumbs": "array<MediaThumb>",
+                          "missing?": "array<string>", "payloadSize": "int" } },
+    "media.pull":     { "dir": "M>P",  "fields": { "mediaIds": "array<string>" } },
+    "media.pulling":  { "dir": "P>M",  "fields": { "refId": "uuid", "files": "int", "bytes": "int",
+                          "error?": "enum:permission_denied|not_found|failed" } },
+    "media.changed":  { "dir": "P>M",  "fields": {} },
+
+    "wallpaper.get":  { "dir": "M>P",  "fields": {} },
+    "wallpaper.changed": { "dir": "P>M", "fields": {} },
+    "wallpaper":      { "dir": "P>M",  "payload": true, "fields": { "refId": "uuid", "screenWidth": "int", "screenHeight": "int",
+                          "width?": "int", "height?": "int", "error?": "enum:permission_denied|unavailable|failed", "payloadSize": "int" } },
+    "wallpaper.mac":  { "dir": "M>P",  "payload": true, "fields": { "width?": "int", "height?": "int", "payloadSize": "int" } },
+
+    "dnd.state":      { "dir": "both", "fields": { "on": "bool", "origin": "uuid" } },
+    "dnd.set":        { "dir": "both", "ack": true, "queue": true, "ttlMs": 120000, "fields": { "on": "bool" } },
+
+    "mirror.start":   { "dir": "M>P",  "ack": true, "queue": false, "ttlMs": 60000, "fields": { "maxHeight?": "int", "fps?": "int" } },
+    "mirror.stop":    { "dir": "both", "fields": { "reason?": "string" } },
+    "mirror.config":  { "dir": "P>M",  "fields": { "width": "int", "height": "int", "canControl?": "bool" } },
+    "mirror.frame":   { "dir": "P>M",  "dedupe": false, "payload": true, "fields": { "keyframe": "bool", "ptsUs": "int", "payloadSize": "int" } },
+    "mirror.keyframe":{ "dir": "M>P",  "fields": {} },
+    "input.tap":      { "dir": "M>P",  "dedupe": false, "fields": { "x": "number", "y": "number" } },
+    "input.swipe":    { "dir": "M>P",  "dedupe": false, "fields": { "x1": "number", "y1": "number", "x2": "number", "y2": "number", "durationMs": "int" } },
+    "input.key":      { "dir": "M>P",  "dedupe": false, "fields": { "key": "enum:back|home|recents" } },
+    "input.touch":    { "dir": "M>P",  "dedupe": false, "fields": { "action": "enum:down|move|up", "x": "number", "y": "number" } }
+  }
+}

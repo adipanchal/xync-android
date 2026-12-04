@@ -1,0 +1,18 @@
+{
+  "type": "notif.apps",
+  "id": "00000000-0000-4000-8000-0000000000da",
+  "ts": 1764432000910,
+  "refId": "00000000-0000-4000-8000-0000000000d9",
+  "apps": [
+    {
+      "packageName": "com.google.android.calculator",
+      "name": "Calculator"
+    },
+    {
+      "packageName": "com.whatsapp",
+      "name": "WhatsApp",
+      "iconPng": "iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAYAAADED76LAAAAE0lEQVR4nGOQm/D/Pz7MMDIUAADP4asBxS+pswAAAABJRU5ErkJggg=="
+    }
+  ],
+  "hasMore": false
+}

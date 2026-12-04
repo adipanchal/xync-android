@@ -1,0 +1,9 @@
+{
+  "type": "call.state",
+  "id": "00000000-0000-4000-8000-0000000000bf",
+  "ts": 1764432000710,
+  "state": "active",
+  "number": "+14155550123",
+  "contactName": "Alex Doe",
+  "muted": true
+}

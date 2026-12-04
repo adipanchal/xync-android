@@ -1,0 +1,41 @@
+{
+  "type": "sync.snapshot",
+  "id": "00000000-0000-4000-8000-00000000000b",
+  "ts": 1764432000110,
+  "notifications": [
+    {
+      "key": "0|com.whatsapp|1|whatsapp_msg|10123",
+      "packageName": "com.whatsapp",
+      "appName": "WhatsApp",
+      "title": "Mom",
+      "text": "Call me when you're free",
+      "canReply": true,
+      "postedAt": 1764431940000
+    },
+    {
+      "key": "0|com.google.android.gm|2|null|10045",
+      "packageName": "com.google.android.gm",
+      "appName": "Gmail",
+      "title": "Your order has shipped",
+      "text": "Arriving Tuesday",
+      "canReply": false,
+      "postedAt": 1764428400000
+    }
+  ],
+  "dnd": {
+    "on": false
+  },
+  "battery": {
+    "level": 81,
+    "charging": true
+  },
+  "call": {
+    "state": "ringing",
+    "number": "+14155550123",
+    "contactName": "Alex Doe"
+  },
+  "clipboard": {
+    "hash": "220507ecdf4bd43d6e30638d8585e7bb0f918d8214675fd2c8fec3cb4a9bcfc9",
+    "ts": 1764431995000
+  }
+}

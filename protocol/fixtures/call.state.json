@@ -1,0 +1,8 @@
+{
+  "type": "call.state",
+  "id": "00000000-0000-4000-8000-000000000023",
+  "ts": 1764432000350,
+  "state": "ringing",
+  "number": "+14155550123",
+  "contactName": "Alex Doe"
+}

@@ -1,0 +1,13 @@
+{
+  "type": "media",
+  "id": "00000000-0000-4000-8000-0000000000b4",
+  "ts": 1764432000612,
+  "refId": "00000000-0000-4000-8000-0000000000b0",
+  "items": [
+    { "mediaId": "i1031", "name": "IMG_20261129_093011.jpg", "mime": "image/jpeg", "video": false, "size": 3456789,
+      "taken": 1764388811000, "width": 4000, "height": 3000, "albumId": "-1739773001" }
+  ],
+  "hasMore": false,
+  "total": 1,
+  "limited": true
+}

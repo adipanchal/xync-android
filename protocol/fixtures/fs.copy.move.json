@@ -1,0 +1,10 @@
+{
+  "type": "fs.copy",
+  "id": "00000000-0000-4000-8000-0000000000d2",
+  "ts": 1764432001110,
+  "paths": [
+    "primary/Download/x.pdf"
+  ],
+  "destDir": "primary/Documents",
+  "move": true
+}

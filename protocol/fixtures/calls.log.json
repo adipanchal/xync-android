@@ -1,0 +1,30 @@
+{
+  "type": "calls.log",
+  "id": "00000000-0000-4000-8000-000000000062",
+  "ts": 1764432000410,
+  "refId": "00000000-0000-4000-8000-000000000061",
+  "calls": [
+    {
+      "callId": "318",
+      "number": "+14155550123",
+      "contactName": "Alex Doe",
+      "date": 1764431700000,
+      "durationSec": 125,
+      "kind": "incoming"
+    },
+    {
+      "callId": "317",
+      "number": "+14155550177",
+      "date": 1764420000000,
+      "durationSec": 0,
+      "kind": "missed"
+    },
+    {
+      "callId": "316",
+      "date": 1764400000000,
+      "durationSec": 0,
+      "kind": "rejected"
+    }
+  ],
+  "hasMore": true
+}

@@ -1,0 +1,12 @@
+{
+  "type": "notif.posted",
+  "id": "00000000-0000-4000-8000-000000000012",
+  "ts": 1764432000180,
+  "key": "0|com.google.android.gm|2|null|10045",
+  "packageName": "com.google.android.gm",
+  "appName": "Gmail",
+  "title": "Your order has shipped",
+  "text": "Arriving Tuesday",
+  "canReply": false,
+  "postedAt": 1764428400000
+}

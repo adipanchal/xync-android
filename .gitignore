@@ -1,0 +1,16 @@
+# python (tools/)
+tools/.venv/
+__pycache__/
+*.pyc
+
+# android
+.gradle/
+.kotlin/
+build/
+app/build/
+local.properties
+.idea/
+*.apk
+*.aab
+
+.DS_Store

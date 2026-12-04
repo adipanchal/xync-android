@@ -1,0 +1,16 @@
+{
+  "type": "media",
+  "id": "00000000-0000-4000-8000-0000000000b2",
+  "ts": 1764432000610,
+  "refId": "00000000-0000-4000-8000-0000000000b0",
+  "items": [
+    { "mediaId": "i1042", "name": "Screenshot_20261130_181502.png", "mime": "image/png", "video": false, "size": 412345,
+      "taken": 1764506702000, "width": 1080, "height": 2340, "albumId": "-1313584517" },
+    { "mediaId": "v1037", "name": "VID_20261130_120005.mp4", "mime": "video/mp4", "video": true, "size": 48123456,
+      "taken": 1764484205000, "width": 1920, "height": 1080, "albumId": "-1739773001", "durationMs": 12500 },
+    { "mediaId": "i1031", "name": "IMG_20261129_093011.jpg", "mime": "image/jpeg", "video": false, "size": 3456789,
+      "taken": 1764388811000, "width": 4000, "height": 3000, "albumId": "-1739773001" }
+  ],
+  "hasMore": true,
+  "total": 5210
+}

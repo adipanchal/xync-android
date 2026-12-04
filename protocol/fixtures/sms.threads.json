@@ -1,0 +1,29 @@
+{
+  "type": "sms.threads",
+  "id": "00000000-0000-4000-8000-00000000001e",
+  "ts": 1764432000300,
+  "refId": "00000000-0000-4000-8000-0000000000aa",
+  "threads": [
+    {
+      "threadId": "42",
+      "addresses": [
+        "+14155550123"
+      ],
+      "contactName": "Alex Doe",
+      "snippet": "See you at 7?",
+      "date": 1764431880000,
+      "unreadCount": 1
+    },
+    {
+      "threadId": "7",
+      "addresses": [
+        "+14155550188",
+        "+14155550199"
+      ],
+      "snippet": "Group dinner moved to Sat",
+      "date": 1764345600000,
+      "unreadCount": 0
+    }
+  ],
+  "hasMore": false
+}

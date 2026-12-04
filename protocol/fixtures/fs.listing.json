@@ -1,0 +1,12 @@
+{
+  "type": "fs.listing",
+  "id": "00000000-0000-4000-8000-000000000071",
+  "ts": 1764432000510,
+  "refId": "00000000-0000-4000-8000-000000000070",
+  "path": "primary/DCIM",
+  "entries": [
+    { "name": "Camera", "dir": true, "size": 0, "modified": 1764431000000 },
+    { "name": "Screenshots", "dir": true, "size": 0, "modified": 1764430000000 },
+    { "name": "notes.txt", "dir": false, "size": 1234, "modified": 1764420000000 }
+  ]
+}

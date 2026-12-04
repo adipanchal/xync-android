@@ -1,0 +1,11 @@
+<resources>
+    <string name="app_name">Xync</string>
+    <string name="channel_status">Connection status</string>
+    <string name="channel_status_desc">Shows whether Xync is connected to your Mac</string>
+    <string name="share_copy_to_mac">Copy to Mac</string>
+    <string name="tile_connection">Mac connection</string>
+    <string name="tile_send_clipboard">Send clipboard</string>
+    <string name="accessibility_label">Xync: copy to Mac</string>
+    <string name="accessibility_description">When you tap Copy or Cut in any app, Xync sends the copied text to your paired Mac. Xync only looks at the label of the button you tap. It does not read the screen or what you type. While your Mac mirrors this phone, it also performs the taps, swipes and Back/Home/Recents you make on the Mac.</string>
+    <string name="share_send_to_mac">Send to Mac</string>
+</resources>
